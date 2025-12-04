@@ -6,7 +6,7 @@ import {
   getResponse
 } from "./language_spoken";
 
-// test it() with no args
+// test it() with no args first
 it();
 
 // test converting object to array of country names
