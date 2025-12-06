@@ -1,3 +1,4 @@
+import { describe, it, expect, vi } from "vitest";
 import {
   capitalize,
   getAlpha2Code,
@@ -7,29 +8,31 @@ import {
 } from "./language_spoken";
 
 // test it() with no args first
-it();
+// it();
 
 // test converting object to array of country names
-it("converts array of country data objects to array of countries", () => {
-  const inputObject = {
-    0: { name: "Argentina" },
-    1: { name: "Belize" },
-    2: { name: "Bolivia" }
-  };
+describe("countryExtractor()", () => {
+  it("converts array of country data objects to array of countries", () => {
+    const inputObject = {
+      0: { name: "Argentina" },
+      1: { name: "Belize" },
+      2: { name: "Bolivia" }
+    };
 
-  const actualValue = countryExtractor(inputObject);
+    const actualValue = countryExtractor(inputObject);
 
-  expect(actualValue[0]).toEqual("Argentina"); // check first
-  expect(actualValue).toContain("Belize"); // check contains
-  expect(actualValue[2] === "Bolivia").toBe(true); // check third
-  expect(actualValue[3]).toBeUndefined(); // check out of bounds
+    expect(actualValue[0]).toEqual("Argentina"); // check first
+    expect(actualValue).toContain("Belize"); // check contains
+    expect(actualValue[2] === "Bolivia").toBe(true); // check third
+    expect(actualValue[3]).toBeUndefined(); // check out of bounds
+  });
 });
 
 // mock httpRequest for API call
-jest.mock("./utils/http-request", () => ({
-  __esModule: true,
-  default: jest.fn()
+vi.mock("./utils/http-request", () => ({
+  default: vi.fn()
 }));
+
 import httpRequest from "./utils/http-request";
 
 // async test for countryListLookup
